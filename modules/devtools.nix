@@ -3,6 +3,39 @@
 let
   newer = nixpkgs-newer.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   jdk = newer.temurin-bin-27;
+  system = pkgs.stdenv.hostPlatform.system;
+  releasePlatform = {
+    aarch64-darwin = "darwin_arm64";
+    aarch64-linux = "linux_arm64";
+    x86_64-linux = "linux_amd64";
+  }.${system};
+  sternVersion = "1.35.0";
+  sternArchive = pkgs.fetchurl {
+    url = "https://github.com/stern/stern/releases/download/v${sternVersion}/stern_${sternVersion}_${releasePlatform}.tar.gz";
+    sha256 = {
+      aarch64-darwin = "951ba00a33ea09b9e64c8ab7b71443b9be4d65f6f6c91b184fbec6d684d9dd0a";
+      aarch64-linux = "b12f5e2ee0d01f6f21e0759cced0be2d8df9cd4e93e6a3cf11393170ae0f43cf";
+      x86_64-linux = "03729b01a8fcfab25f6ea53389bd38bc37400ff86d90cd2dcda541f248cf843e";
+    }.${system};
+  };
+  kubeLineageArchive = pkgs.fetchurl {
+    url = "https://github.com/tohjustin/kube-lineage/releases/download/v0.5.0/kube-lineage_${releasePlatform}.tar.gz";
+    sha256 = {
+      aarch64-darwin = "208c96fb9f1caf8bff514dddaadc54c9ab3635b1c1f3e8ae5ee0645f08f18907";
+      aarch64-linux = "db4a0325f65c5372cefc5f56317b5e213b2b2f61dd2c027c34c808d11f2bfd41";
+      x86_64-linux = "6b0d3cfea813fb6389a463d5ec556f04dcda0f74b6cecfe61e330aab730fee7f";
+    }.${system};
+  };
+  kubectlPlugins = pkgs.runCommand "kubectl-plugins" { } ''
+    mkdir -p "$out/bin"
+    tar -xzf ${sternArchive} stern
+    tar -xzf ${kubeLineageArchive} kube-lineage
+    install -m755 stern "$out/bin/kubectl-stern"
+    install -m755 kube-lineage "$out/bin/kubectl-lineage"
+    ln -s ${pkgs.kube-capacity}/bin/kube-capacity "$out/bin/kubectl-resource_capacity"
+    ln -s ${pkgs.kubectx}/bin/kubectx "$out/bin/kubectl-ctx"
+    ln -s ${pkgs.kubectx}/bin/kubens "$out/bin/kubectl-ns"
+  '';
 in
 {
   nixpkgs.config.allowUnfreePackages = [ "1password-cli" ];
@@ -42,6 +75,8 @@ in
     htop
     jq
     kubectl
+    kubectlPlugins
+    kubectl-tree
     (leiningen.override { inherit jdk; })
     ncdu
     nodejs_24

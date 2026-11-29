@@ -78,7 +78,9 @@ Home Manager installs official T3 Code release archives pinned in `flake.lock`.
 macOS uses the signed desktop bundle; Linux installs the headless CLI.
 On macOS it merges Iosevka preferences into writable T3 settings and
 publishes the Tokyo Night theme from `config/t3code/`. The desktop updater is
-disabled. To upgrade, update the four T3 input URLs in `flake.nix` and the
+disabled. On every machine it enables T3's OpenCode provider, pointed at the
+profile's `opencode` binary; Claude and Codex are enabled by T3's defaults.
+To upgrade, update the four T3 input URLs in `flake.nix` and the
 package version in `packages/t3code.nix`, run `nix flake lock`, then run `./bootstrap`.
 
 Configure remote environments and route preferences in T3 itself. Pairing

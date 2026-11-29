@@ -49,7 +49,13 @@ def merge(path, preferences, project_script=None):
 
 state = Path(sys.argv[1])
 state.mkdir(parents=True, exist_ok=True)
-font = sys.argv[2]
+# Provider instances apply wherever T3 runs; desktop appearance only on macOS.
+merge(state / "settings.json", {
+    "providerInstances": json.loads(Path(sys.argv[2]).read_text()),
+})
+if len(sys.argv) < 4:
+    sys.exit(0)
+font = sys.argv[3]
 merge(state / "client-settings.json", {
     "fontFamilyCode": font,
     "fontFamilyTerminal": font,
@@ -60,7 +66,7 @@ merge(state / "client-settings.json", {
 theme = state / "themes/dotfiles-tokyo-night.json"
 theme.parent.mkdir(parents=True, exist_ok=True)
 # T3 deliberately rejects symlinked themes, including Home Manager store links.
-merge(theme, json.loads(Path(sys.argv[3]).read_text()))
+merge(theme, json.loads(Path(sys.argv[4]).read_text()))
 # A stable revision reapplies the theme only when the managed palette changes.
 revision = hashlib.sha256(theme.read_bytes()).hexdigest()
 merge(state / "settings.json", {

@@ -20,6 +20,7 @@ in
     ./modules/firefox.nix
     ./modules/git.nix
     ./modules/macos.nix
+    ./modules/opencode.nix
     ./modules/shell.nix
     ./modules/terminal.nix
     ./modules/t3code.nix

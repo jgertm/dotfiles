@@ -46,6 +46,18 @@
       url = "file+https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
       flake = false;
     };
+    opencode-aarch64-darwin = {
+      url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-darwin-arm64.zip";
+      flake = false;
+    };
+    opencode-aarch64-linux = {
+      url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-arm64.tar.gz";
+      flake = false;
+    };
+    opencode-x86_64-linux = {
+      url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-x64.tar.gz";
+      flake = false;
+    };
     t3code-aarch64-darwin = {
       url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-darwin-arm64.tar.gz";
       flake = false;
@@ -127,6 +139,9 @@
             codexArchive = inputs."codex-${system}".outPath;
             herdr = pkgs.callPackage ./packages/herdr.nix {
               herdrBinary = inputs."herdr-${system}".outPath;
+            };
+            opencode = pkgs.callPackage ./packages/opencode.nix {
+              opencodeArchive = inputs."opencode-${system}".outPath;
             };
             t3code = pkgs.callPackage ./packages/t3code.nix ({
               t3Archive = inputs."t3code-${system}".outPath;

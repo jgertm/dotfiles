@@ -236,6 +236,42 @@
         "type": "github"
       }
     },
+    "opencode-aarch64-darwin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-OixqL7hE7D2wfhE1JFlCO5LmcJubAvaf6Gz1iRGqDk8=",
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-darwin-arm64.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-darwin-arm64.zip"
+      }
+    },
+    "opencode-aarch64-linux": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-4Gkag2I/ELXl6sQTngsKWYNWcQeegiZUK5R3m88Zecg=",
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-arm64.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-arm64.tar.gz"
+      }
+    },
+    "opencode-x86_64-linux": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-2y0/+ZXZyWSlqbOEgTYa+WU+gGF4jxiSMRJJkUs/prA=",
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-x64.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-x64.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "codex-aarch64-darwin": "codex-aarch64-darwin",
@@ -250,6 +286,9 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-newer": "nixpkgs-newer",
+        "opencode-aarch64-darwin": "opencode-aarch64-darwin",
+        "opencode-aarch64-linux": "opencode-aarch64-linux",
+        "opencode-x86_64-linux": "opencode-x86_64-linux",
         "t3code-aarch64-darwin": "t3code-aarch64-darwin",
         "t3code-aarch64-linux": "t3code-aarch64-linux",
         "t3code-desktop-aarch64-darwin": "t3code-desktop-aarch64-darwin",

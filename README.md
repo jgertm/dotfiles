@@ -57,6 +57,21 @@ Run `./bootstrap` to register the servers, then restart your agent session to lo
 - To update a branch input, run `nix flake update <input>`. For a versioned release asset, update its URL in `flake.nix` and run `nix flake lock`. Review `flake.lock` before applying.
 - Git defaults to Tim Jäger's GitHub noreply identity. Override it in `~/.gitconfig.local` or in each repository when needed.
 
+## OpenCode
+
+Home Manager installs the official OpenCode release binary pinned in
+`flake.lock` and writes `~/.config/opencode/opencode.json` from
+`modules/opencode.nix`. It exposes a single model: the abliterated DeepSeek
+V4.1 Flash through AllModels, a custom OpenAI-compatible provider. Shell
+commands and file edits require approval. To upgrade, update
+the three OpenCode input URLs in `flake.nix` and the version in
+`packages/opencode.nix`, run `nix flake lock`, then run `./bootstrap`.
+
+The API key stays in OpenCode's private credential store
+(`~/.local/share/opencode/opencode.db`), not Git or the Nix store. Add it on
+each machine with `opencode auth login allmodels`. `ALLMODELS_API_KEY` also
+works when set in the environment that starts OpenCode.
+
 ## T3 Code
 
 Home Manager installs official T3 Code release archives pinned in `flake.lock`.

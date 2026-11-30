@@ -12,7 +12,12 @@ let
   };
 in
 {
-  home.packages = [ t3code ];
+  home.packages = [ t3code ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    # T3 runs `tailscale serve` from PATH; the macOS app bundles the CLI.
+    (pkgs.writeShellScriptBin "tailscale" ''
+      exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"
+    '')
+  ];
 
   # Finder and Dock launch the copied, signed app directly.
   launchd.agents.t3code-disable-auto-update = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
@@ -24,7 +29,8 @@ in
     };
   };
 
-  # Service and network configuration are outside this module.
+  # The desktop server stays on loopback and Tailscale Serve exposes it over
+  # HTTPS on the tailnet only. Linux service configuration is outside this module.
   # Desktop appearance is local; pairing and login credentials stay writable.
   # Provider instances are merged on every machine that runs T3's server.
   home.activation.configureT3Code = lib.hm.dag.entryAfter [ "linkGeneration" ] ''

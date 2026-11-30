@@ -55,6 +55,8 @@ merge(state / "settings.json", {
 })
 if len(sys.argv) < 4:
     sys.exit(0)
+# Keep the backend on loopback; Tailscale Serve proxies tailnet HTTPS to it.
+merge(state / "desktop-settings.json", {"tailscaleServeEnabled": True})
 font = sys.argv[3]
 merge(state / "client-settings.json", {
     "fontFamilyCode": font,

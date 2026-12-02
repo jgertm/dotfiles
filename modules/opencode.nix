@@ -1,7 +1,7 @@
 { opencode, ... }:
 
 let
-  model = "allmodels/deepseek/deepseek-v4.1-flash-abliterated";
+  model = "openrouter/deepseek/deepseek-v4.1-flash-1017";
 in
 {
   programs.opencode = {
@@ -10,12 +10,11 @@ in
     settings = {
       inherit model;
       small_model = model;
-      # Expose only this provider, even when other credentials are present.
-      enabled_providers = [ "allmodels" ];
+      enabled_providers = [ "openrouter" "allmodels" ];
       # Nix pins the version; nothing leaves the machine via share links.
       autoupdate = false;
       share = "disabled";
-      # This model has had refusal training removed: approve every shell
+      # Approve every shell
       # command and file change. T3's full-access mode overrides this per thread.
       permission = {
         bash = "ask";
@@ -23,6 +22,7 @@ in
       };
       # The key lives in OpenCode's private credential store
       # (`opencode auth login allmodels`) or in ALLMODELS_API_KEY.
+      provider.openrouter.options.apiKey = "{file:~/.local/share/opencode/keys/openrouter}";
       provider.allmodels = {
         npm = "@ai-sdk/openai-compatible";
         name = "AllModels";

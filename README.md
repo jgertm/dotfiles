@@ -61,16 +61,14 @@ Run `./bootstrap` to register the servers, then restart your agent session to lo
 
 Home Manager installs the official OpenCode release binary pinned in
 `flake.lock` and writes `~/.config/opencode/opencode.json` from
-`modules/opencode.nix`. It exposes a single model: the abliterated DeepSeek
-V4.1 Flash through AllModels, a custom OpenAI-compatible provider. Shell
+`modules/opencode.nix`. It defaults to DeepSeek V4.1 Flash 1017 through OpenRouter.
+The abliterated DeepSeek model is also available through AllModels. Shell
 commands and file edits require approval. To upgrade, update
 the three OpenCode input URLs in `flake.nix` and the version in
 `packages/opencode.nix`, run `nix flake lock`, then run `./bootstrap`.
 
-The API key stays in OpenCode's private credential store
-(`~/.local/share/opencode/opencode.db`), not Git or the Nix store. Add it on
-each machine with `opencode auth login allmodels`. `ALLMODELS_API_KEY` also
-works when set in the environment that starts OpenCode.
+OpenCode reads the OpenRouter API key from
+`~/.local/share/opencode/keys/openrouter`, a private file with mode 0600.
 
 ## T3 Code
 

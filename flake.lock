@@ -36,6 +36,27 @@
         "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
       }
     },
+    "dfdu": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-newer"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793909278,
+        "narHash": "sha256-dPmlh3Fc1e0mxhJ/0/B8iA7NqznN2yuCxsJPeg4KpT8=",
+        "owner": "jordond",
+        "repo": "dfdu",
+        "rev": "9ed6a180c5ffab5a38b0614f659bd44c565da9b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jordond",
+        "ref": "v0.6.0",
+        "repo": "dfdu",
+        "type": "github"
+      }
+    },
     "doom-emacs": {
       "inputs": {
         "doomdir": [],
@@ -277,6 +298,7 @@
         "codex-aarch64-darwin": "codex-aarch64-darwin",
         "codex-aarch64-linux": "codex-aarch64-linux",
         "codex-x86_64-linux": "codex-x86_64-linux",
+        "dfdu": "dfdu",
         "doom-emacs": "doom-emacs",
         "herdr-aarch64-darwin": "herdr-aarch64-darwin",
         "herdr-aarch64-linux": "herdr-aarch64-linux",

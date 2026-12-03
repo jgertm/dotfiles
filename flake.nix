@@ -5,6 +5,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nixpkgs-newer.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    dfdu = {
+      url = "github:jordond/dfdu/v0.6.0";
+      inputs.nixpkgs.follows = "nixpkgs-newer";
+    };
     herdr-thumbs = {
       url = "github:sd2k/herdr-thumbs";
       flake = false;
@@ -136,6 +140,12 @@
           inherit pkgs;
           extraSpecialArgs = {
             inherit agentPaths doom-emacs nixpkgs-newer;
+            # Upstream v0.6.0 links SQLite but omits it from the Nix inputs.
+            dfdu = inputs.dfdu.packages.${system}.default.overrideAttrs (old: {
+              buildInputs = (old.buildInputs or [ ]) ++ [
+                nixpkgs-newer.legacyPackages.${system}.sqlite
+              ];
+            });
             codexArchive = inputs."codex-${system}".outPath;
             herdr = pkgs.callPackage ./packages/herdr.nix {
               herdrBinary = inputs."herdr-${system}".outPath;

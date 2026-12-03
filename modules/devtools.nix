@@ -1,4 +1,4 @@
-{ config, nixpkgs-newer, pkgs, ... }:
+{ config, dfdu, nixpkgs-newer, pkgs, ... }:
 
 let
   newer = nixpkgs-newer.legacyPackages.${pkgs.stdenv.hostPlatform.system};
@@ -65,6 +65,7 @@ in
     bat
     btop
     (clojure.override { inherit jdk; })
+    dfdu
     dust
     eza
     fd

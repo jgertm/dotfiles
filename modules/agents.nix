@@ -93,6 +93,15 @@ in
     skipWorkflowUsageWarning = true;
     skipAutoPermissionPrompt = true;
     skipDangerousModePermissionPrompt = true;
+    # Where builds keep what agents read and copy: Bazel's output base,
+    # which every checkout's bazel-bin, bazel-out and bazel-testlogs links
+    # into, and the state, caches and scratch files of the projects'
+    # tools. Without these each read of a test's log through its link
+    # asked for approval, as a path outside the working directory.
+    permissions.additionalDirectories = [
+      "${config.xdg.cacheHome}/bazel"
+      "/tmp/t3"
+    ];
     hooks.SessionStart = [
       ((herdrSessionHook "claude") // { matcher = "^(startup|resume|clear|compact|fork)$"; })
     ];

@@ -79,6 +79,7 @@ in
     kubectlPlugins
     kubectl-tree
     (leiningen.override { inherit jdk; })
+    lnav
     ncdu
     nodejs_24
     ripgrep

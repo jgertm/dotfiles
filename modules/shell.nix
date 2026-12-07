@@ -12,6 +12,7 @@
       enable = true;
       defaultKeymap = "viins";
       autosuggestion.enable = true;
+      fastSyntaxHighlighting.enable = true;
       shellAliases = import ./aliases.nix;
 
       # Audit completion paths at most once a day. The fast path only reads

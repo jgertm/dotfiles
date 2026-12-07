@@ -1,10 +1,13 @@
-{ agentPaths, codexArchive, config, herdr, lib, nixpkgs-newer, pkgs, ... }:
+{ agentPaths, claudeCodeManifest, codexArchive, config, herdr, lib, nixpkgs-newer, pkgs, ... }:
 
 let
   newer = import nixpkgs-newer {
     inherit (pkgs.stdenv.hostPlatform) system;
     config.allowUnfreePackages = [ "claude-code" ];
   };
+
+  # Track Claude Code releases ahead of nixpkgs-unstable.
+  claudeCode = newer.claude-code.override { manifest = claudeCodeManifest; };
 
   codex = pkgs.runCommand "codex-upstream" { } ''
     mkdir -p "$out"
@@ -106,10 +109,10 @@ in
 
   home.packages = [
     (pkgs.writeShellScriptBin "claude" ''
-      exec ${newer.claude-code}/bin/claude --allow-dangerously-skip-permissions "$@"
+      exec ${claudeCode}/bin/claude --allow-dangerously-skip-permissions "$@"
     '')
     (pkgs.writeShellScriptBin "codex" ''
-      # Codex 0.169 treats TERM_PROGRAM=herdr as an unknown terminal before
+      # Codex (0.169 through 0.174) treats TERM_PROGRAM=herdr as an unknown terminal before
       # checking GHOSTTY_RESOURCES_DIR, disabling inline image previews.
       # Let its Ghostty fallback run in this known Kitty-capable combination.
       if [ "''${TERM_PROGRAM:-}" = herdr ] && [ -n "''${GHOSTTY_RESOURCES_DIR:-}" ]; then
@@ -175,7 +178,7 @@ in
       run ${codex}/bin/codex mcp add playwright-${name} -- ${lib.escapeShellArg "${playwrightPath}/playwright-${name}"}
       if [[ ! -f "$claudeConfig" ]] ||
          ! ${lib.getExe pkgs.jq} -e '.mcpServers | has("playwright-${name}")' "$claudeConfig" >/dev/null 2>&1; then
-        run ${newer.claude-code}/bin/claude mcp add --scope user --transport stdio playwright-${name} \
+        run ${claudeCode}/bin/claude mcp add --scope user --transport stdio playwright-${name} \
           -- ${lib.escapeShellArg "${playwrightPath}/playwright-${name}"}
       fi
     '') (lib.attrNames playwrightServers)

@@ -40,15 +40,20 @@
       flake = false;
     };
     codex-aarch64-darwin = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-apple-darwin.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz";
       flake = false;
     };
     codex-aarch64-linux = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-unknown-linux-musl.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz";
       flake = false;
     };
     codex-x86_64-linux = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      flake = false;
+    };
+    # Release manifest with per-platform checksums for nixpkgs' claude-code.
+    claude-code-manifest = {
+      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json";
       flake = false;
     };
     opencode-aarch64-darwin = {
@@ -64,19 +69,19 @@
       flake = false;
     };
     t3code-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-darwin-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz";
       flake = false;
     };
     t3code-aarch64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz";
       flake = false;
     };
     t3code-x86_64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-x64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz";
       flake = false;
     };
     t3code-desktop-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-0.1.13-arm64.zip";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip";
       flake = false;
     };
     home-manager = {
@@ -148,6 +153,7 @@
               ];
             });
             codexArchive = inputs."codex-${system}".outPath;
+            claudeCodeManifest = lib.importJSON inputs.claude-code-manifest;
             herdr = pkgs.callPackage ./packages/herdr.nix {
               herdrBinary = inputs."herdr-${system}".outPath;
             };

@@ -1,39 +1,51 @@
 {
   "nodes": {
-    "codex-aarch64-darwin": {
+    "claude-code-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-sEj0Uhb+nZq+T3Yk/QHqs+4G/Y7ZoqHrAVSKIlTiGM8=",
+        "narHash": "sha256-Edc4MBsy8/DKVAU2jenApXkd9RZLXA4IlPjhdn+OOPo=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-apple-darwin.tar.gz"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-apple-darwin.tar.gz"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json"
+      }
+    },
+    "codex-aarch64-darwin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-rd6xeEpgrMUoAX8daTQSFa3W7tN/texAa9yXIUndTLM=",
+        "type": "file",
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz"
       }
     },
     "codex-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-VGyoPpeIDRT/cOh6RSFoOg/O5jGcHdiwbADnxgIB2kw=",
+        "narHash": "sha256-XcW+5qwP/UNvSmaROIWep8z8NpfnHxbqkhgiE5ZCfN0=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
       }
     },
     "codex-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-czuG0IltVFjR22HUYYCt33IO3ZCRyWV21eAYYZRDNHU=",
+        "narHash": "sha256-/KGiVA1v3mIPLQAMth4RjF9fx7CqGLR8zPfeprixpNc=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
       }
     },
     "dfdu": {
@@ -295,6 +307,7 @@
     },
     "root": {
       "inputs": {
+        "claude-code-manifest": "claude-code-manifest",
         "codex-aarch64-darwin": "codex-aarch64-darwin",
         "codex-aarch64-linux": "codex-aarch64-linux",
         "codex-x86_64-linux": "codex-x86_64-linux",
@@ -322,49 +335,49 @@
     "t3code-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-h2moVZT/X44OozFg6oKwMt6O6gPCg/+F5lR5stl0+kw=",
+        "narHash": "sha256-4F9OO96NXkjB4St7Nggu69z83UJgpf9G+RJtr1mK6/0=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz"
       }
     },
     "t3code-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-38qq+flMFslFyGXXOKUZUxsifUeDxSZJ3QherCm7Pqc=",
+        "narHash": "sha256-+KursJ2yq47sJnS1hdROGyYUomvS4xpZnTgRqjLHT3g=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz"
       }
     },
     "t3code-desktop-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-lvonx/7Ve36sw/ShoHY4X9asBVOHe4CjygkcCnbhtvk=",
+        "narHash": "sha256-7gwnLzPuyfLa9If+FWXamZdkN4pbqGpEK/8PKj6APVI=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-0.1.13-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-0.1.13-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip"
       }
     },
     "t3code-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-zhF0zFizB3o9EAvvs706a04YIzGl6SsQEBIFHHYJou4=",
+        "narHash": "sha256-KwxY945LxEVjSH+5UkAxUeBoQqjLDFF6+OJnDGDD74Y=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
       }
     },
     "tridactyl": {

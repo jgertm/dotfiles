@@ -2,8 +2,9 @@
   description = "Portable user environment with Home Manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # Switch to nixpkgs-26.11-darwin once Hydra publishes that channel branch.
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-newer.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     dfdu = {
       url = "github:jordond/dfdu/v0.6.0";
@@ -79,7 +80,7 @@
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

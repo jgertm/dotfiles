@@ -1,9 +1,18 @@
-{ opencode, ... }:
+{ config, opencode, ... }:
 
 let
   model = "openrouter/deepseek/deepseek-v4.1-flash-1017";
 in
 {
+  dotfiles.t3code.settings.providerInstances.opencode = {
+    driver = "opencode";
+    displayName = "OpenCode";
+    enabled = true;
+    # The profile path stays stable across upgrades and doesn't depend on
+    # the PATH T3 inherited at launch.
+    config.binaryPath = "${config.home.profileDirectory}/bin/opencode";
+  };
+
   programs.opencode = {
     enable = true;
     package = opencode;

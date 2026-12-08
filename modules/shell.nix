@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   home.sessionPath = [
@@ -14,6 +14,14 @@
       autosuggestion.enable = true;
       fastSyntaxHighlighting.enable = true;
       shellAliases = import ./aliases.nix;
+
+      # macOS's path_helper in /etc/zprofile moves system directories first, and
+      # session variables inherited from a parent shell aren't re-exported.
+      # Otherwise /usr/bin/git, a stub without the Command Line Tools, wins.
+      profileExtra = ''
+        typeset -U path
+        path=(${lib.concatMapStringsSep " " (dir: ''"${dir}"'') config.home.sessionPath} $path)
+      '';
 
       # Audit completion paths at most once a day. The fast path only reads
       # a dump created by this user; the slow path ignores insecure fpaths.

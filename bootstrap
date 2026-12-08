@@ -116,7 +116,6 @@ if [[ ! -f "$repo/flake.lock" ]]; then
   printf 'Missing flake.lock; use a complete checkout or release archive.\n' >&2
   exit 1
 fi
-
 profile_dir="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
 profile_file="$profile_dir/profile"
 if [[ -z $profile && -f $profile_file ]]; then
@@ -190,12 +189,24 @@ if [[ $check == false ]] &&
 fi
 export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}extra-experimental-features = nix-command flakes"
 
+# Without the Command Line Tools, macOS's /usr/bin/git is a stub that fails.
+git_works() {
+  command -v git >/dev/null 2>&1 || return 1
+  [[ $nix_system != *-darwin || $(command -v git) != /usr/bin/git ]] ||
+    xcode-select -p >/dev/null 2>&1
+}
+
 # Use Git's tracked source for a checkout, or the unpacked tree for a download.
 flake="path:$repo"
-if [[ -e "$repo/.git" ]] && command -v git >/dev/null 2>&1 &&
+if [[ -e "$repo/.git" ]] && git_works &&
   git -C "$repo" ls-files --error-unmatch -- flake.nix >/dev/null 2>&1; then
   flake="$repo"
 fi
+
+# Evaluation runs `git` from PATH for builtins.fetchGit, which Doom's packages
+# use. Put the pinned Git first so neither the system's nor Home Manager's is needed.
+git_out=$(nix build --no-link --print-out-paths --no-update-lock-file "$flake#git")
+export PATH="$git_out/bin:$PATH"
 
 if [[ $check == true ]]; then
   exec nix eval --raw --impure --no-update-lock-file \
@@ -240,11 +251,10 @@ trap 'rm -f -- "$profile_draft"; if [[ -n ${installer_dir:-} ]]; then rm -rf -- 
 printf '%s\n' "$profile" > "$profile_draft"
 mv -f -- "$profile_draft" "$profile_file"
 
-# Archive installs gain Git only after Home Manager has installed the toolchain.
+# Archive installs become a Git checkout only after a successful activation.
 # Prepare metadata separately so a failed fetch leaves a retryable archive.
 if [[ ! -e "$repo/.git" && ! -L "$repo/.git" ]]; then
   (
-    export PATH="$HOME/.nix-profile/bin:$PATH"
     git_dir=$(mktemp -d "$repo/.dotfiles-git.XXXXXXXX")
     trap 'rm -rf -- "$git_dir"' EXIT
     git init --bare --initial-branch=main "$git_dir"
@@ -260,6 +270,16 @@ if [[ ! -e "$repo/.git" && ! -L "$repo/.git" ]]; then
     mv -- "$git_dir" "$repo/.git"
     printf 'Git repository ready: main tracks origin/main.\n'
   )
+fi
+
+# Works whether or not T3's server is running; `add` refuses duplicates.
+if ! t3_output=$("$HOME/.nix-profile/bin/t3" project add "$repo" 2>&1); then
+  if [[ $t3_output != *ProjectAlreadyExistsError* ]]; then
+    printf '%s\nCould not add %s as a T3 project.\n' "$t3_output" "$repo" >&2
+    exit 1
+  fi
+else
+  printf '%s\n' "$t3_output"
 fi
 }
 

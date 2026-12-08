@@ -49,10 +49,8 @@ def merge(path, preferences, project_script=None):
 
 state = Path(sys.argv[1])
 state.mkdir(parents=True, exist_ok=True)
-# Provider instances apply wherever T3 runs; desktop appearance only on macOS.
-merge(state / "settings.json", {
-    "providerInstances": json.loads(Path(sys.argv[2]).read_text()),
-})
+# Server settings apply wherever T3 runs; desktop appearance only on macOS.
+merge(state / "settings.json", json.loads(Path(sys.argv[2]).read_text()))
 if len(sys.argv) < 4:
     sys.exit(0)
 # Keep the backend on loopback; Tailscale Serve proxies tailnet HTTPS to it.

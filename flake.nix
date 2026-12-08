@@ -56,6 +56,18 @@
       url = "file+https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json";
       flake = false;
     };
+    grok-aarch64-darwin = {
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-macos-aarch64";
+      flake = false;
+    };
+    grok-aarch64-linux = {
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-linux-aarch64";
+      flake = false;
+    };
+    grok-x86_64-linux = {
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-linux-x86_64";
+      flake = false;
+    };
     opencode-aarch64-darwin = {
       url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-darwin-arm64.zip";
       flake = false;
@@ -157,6 +169,9 @@
             herdr = pkgs.callPackage ./packages/herdr.nix {
               herdrBinary = inputs."herdr-${system}".outPath;
             };
+            grok = pkgs.callPackage ./packages/grok.nix {
+              grokBinary = inputs."grok-${system}".outPath;
+            };
             opencode = pkgs.callPackage ./packages/opencode.nix {
               opencodeArchive = inputs."opencode-${system}".outPath;
             };
@@ -199,6 +214,7 @@
       packages = lib.genAttrs systems (system:
         let pkgs = pkgsFor system;
         in {
+          inherit (pkgs) git;
           home-manager = home-manager.packages.${system}.home-manager;
         } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           keyd-setup = keydSetup pkgs;

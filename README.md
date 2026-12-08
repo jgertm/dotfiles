@@ -26,15 +26,16 @@ If you cloned the repository or already extracted an archive, run bootstrap from
 ./bootstrap --profile home
 ```
 
-Use `--profile work` on a work machine. Bootstrap installs Nix if needed, enables flakes system-wide, and activates Home Manager. The Nix setup may ask for administrator access. Open a new terminal after activation.
+Use `--profile work` on a work machine. Bootstrap installs Nix if needed, enables flakes system-wide, and activates Home Manager. The Nix setup may ask for administrator access. It brings its own pinned Git, so macOS doesn't need the Xcode Command Line Tools. Finally it adds the checkout as a T3 Code project. Open a new terminal after activation.
 
 Bootstrap remembers the selected profile on each machine. `./bootstrap` reuses it and defaults to `home` on a fresh system. `./bootstrap --check --profile work` evaluates the work profile without activating or saving it.
 
-In Codex, use `/hooks` to review and trust the Herdr session hook.
+The home profile installs Claude Code, Codex, and OpenCode; the work profile
+uses Grok Build instead. In Codex, use `/hooks` to review and trust the Herdr session hook.
 
 ### Playwright MCP browsers
 
-Home Manager registers four isolated browser servers in Codex and Claude:
+On the home profile, Home Manager registers four isolated browser servers in Codex and Claude:
 
 - `playwright-chrome` and `playwright-firefox` launch headless for background automation.
 - `playwright-chrome-headed` and `playwright-firefox-headed` open visible browser windows.
@@ -59,7 +60,7 @@ Run `./bootstrap` to register the servers, then restart your agent session to lo
 
 ## OpenCode
 
-Home Manager installs the official OpenCode release binary pinned in
+On the home profile, Home Manager installs the official OpenCode release binary pinned in
 `flake.lock` and writes `~/.config/opencode/opencode.json` from
 `modules/opencode.nix`. It defaults to DeepSeek V4.1 Flash 1017 through OpenRouter.
 The abliterated DeepSeek model is also available through AllModels. Shell
@@ -76,8 +77,12 @@ Home Manager installs official T3 Code release archives pinned in `flake.lock`.
 macOS uses the signed desktop bundle; Linux installs the headless CLI.
 On macOS it merges Iosevka preferences into writable T3 settings and
 publishes the Tokyo Night theme from `config/t3code/`. The desktop updater is
-disabled. On every machine it enables T3's OpenCode provider, pointed at the
+disabled. The home profile enables T3's OpenCode provider, pointed at the
 profile's `opencode` binary; Claude and Codex are enabled by T3's defaults.
+The work profile instead enables only Grok Build (T3's `cursor` driver) and
+manages its hidden models. Sign in to Grok Build in T3 once per machine.
+Other profiles and modules can merge keys into T3's `settings.json` through
+`dotfiles.t3code.settings`.
 To upgrade, update the four T3 input URLs in `flake.nix` and the
 package version in `packages/t3code.nix`, run `nix flake lock`, then run `./bootstrap`.
 

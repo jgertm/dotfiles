@@ -14,13 +14,11 @@ in
 {
   imports = [
     ./modules/aerospace.nix
-    ./modules/agents.nix
     ./modules/devtools.nix
     ./modules/emacs.nix
     ./modules/firefox.nix
     ./modules/git.nix
     ./modules/macos.nix
-    ./modules/opencode.nix
     ./modules/shell.nix
     ./modules/terminal.nix
     ./modules/t3code.nix

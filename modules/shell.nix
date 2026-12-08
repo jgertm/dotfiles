@@ -5,7 +5,7 @@
     "${config.home.profileDirectory}/bin"
     "$HOME/.local/bin"
   ];
-  home.packages = [ pkgs.bazelisk ];
+  home.packages = [ pkgs.bazelisk pkgs.bazel-watcher ];
 
   programs = {
     zsh = {

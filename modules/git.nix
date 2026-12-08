@@ -5,6 +5,7 @@
     enable = true;
     ignores = [ ".DS_Store" ];
     includes = [ { path = "~/.gitconfig.local"; } ];
+    lfs.enable = true;
 
     settings = {
       # Use the existing gh login for non-interactive HTTPS clones (including T3).

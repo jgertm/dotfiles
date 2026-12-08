@@ -58,6 +58,10 @@ in
       "${k9sConfig}/views.yaml".source = ../config/k9s/views.yaml;
     };
 
+  # gh discovers extensions here, not on PATH. programs.gh would also take over
+  # gh's writable config.yml.
+  xdg.dataFile."gh/extensions/gh-stack/gh-stack".source = "${pkgs.gh-stack}/bin/gh-stack";
+
   home.packages = with pkgs; [
     _1password-cli
     awscli2

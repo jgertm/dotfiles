@@ -172,6 +172,18 @@
         "url": "https://x.ai/cli/unified/agent-host-2.0.15-linux-aarch64"
       }
     },
+    "grok-build-desktop-aarch64-darwin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-CwKixcfvDbQS5qpWDKS7dheflGBNVzHXahNAaFjk3fY=",
+        "type": "file",
+        "url": "https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+      }
+    },
     "grok-x86_64-linux": {
       "flake": false,
       "locked": {
@@ -351,6 +363,7 @@
         "doom-emacs": "doom-emacs",
         "grok-aarch64-darwin": "grok-aarch64-darwin",
         "grok-aarch64-linux": "grok-aarch64-linux",
+        "grok-build-desktop-aarch64-darwin": "grok-build-desktop-aarch64-darwin",
         "grok-x86_64-linux": "grok-x86_64-linux",
         "herdr-aarch64-darwin": "herdr-aarch64-darwin",
         "herdr-aarch64-linux": "herdr-aarch64-linux",

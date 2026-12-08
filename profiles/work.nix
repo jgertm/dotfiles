@@ -1,4 +1,4 @@
-{ grok, pkgs, ... }:
+{ grok, grok-build-desktop, lib, pkgs, ... }:
 
 {
   # Add public work packages and settings here.
@@ -8,7 +8,7 @@
       export GROK_DISABLE_AUTOUPDATER=1
       exec ${grok}/bin/grok "$@"
     '')
-  ];
+  ] ++ lib.optional (grok-build-desktop != null) grok-build-desktop;
 
   # T3's `cursor` driver is Grok Build. It bundles its own agent worker and
   # signs in through the browser, so the account stays in T3's private state.

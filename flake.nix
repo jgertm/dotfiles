@@ -68,6 +68,12 @@
       url = "file+https://x.ai/cli/unified/agent-host-2.0.15-linux-x86_64";
       flake = false;
     };
+    # Resolve new releases from
+    # https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/cursor.
+    grok-build-desktop-aarch64-darwin = {
+      url = "file+https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg";
+      flake = false;
+    };
     opencode-aarch64-darwin = {
       url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-darwin-arm64.zip";
       flake = false;
@@ -172,6 +178,13 @@
             grok = pkgs.callPackage ./packages/grok.nix {
               grokBinary = inputs."grok-${system}".outPath;
             };
+            grok-build-desktop =
+              if inputs ? "grok-build-desktop-${system}" then
+                pkgs.callPackage ./packages/grok-build-desktop.nix {
+                  grokBuildDmg = inputs."grok-build-desktop-${system}".outPath;
+                }
+              else
+                null;
             opencode = pkgs.callPackage ./packages/opencode.nix {
               opencodeArchive = inputs."opencode-${system}".outPath;
             };

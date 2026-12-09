@@ -1,7 +1,16 @@
-{ grok, grok-build-desktop, lib, pkgs, ... }:
+{ config, grok, grok-build-desktop, lib, pkgs, ... }:
 
 {
   # Add public work packages and settings here.
+
+  dotfiles.agentMemories.brag-document = {
+    file = "work/brag-document.md";
+    title = "Brag document";
+    description = "record my achievements in ~/BRAG.md whenever work produces a review-worthy outcome; read at the start of every session.";
+  };
+
+  # Grok Build loads every *.md here as a user rule in all projects.
+  home.file.".grok/rules/dotfiles-agent-memory.md".source = config.dotfiles.agentInstructions;
 
   home.packages = [
     (pkgs.writeShellScriptBin "grok" ''

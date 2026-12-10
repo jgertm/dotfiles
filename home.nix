@@ -14,7 +14,6 @@ in
 {
   imports = [
     ./modules/aerospace.nix
-    ./modules/agent-memory.nix
     ./modules/devtools.nix
     ./modules/emacs.nix
     ./modules/firefox.nix

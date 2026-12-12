@@ -269,6 +269,27 @@
         "type": "github"
       }
     },
+    "keychron-qmk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1746513323,
+        "narHash": "sha256-u6VpXX5/34c7QaYp2veAdd5Prkwxl0bnt9oE4EPW17I=",
+        "ref": "wls_2025q1",
+        "rev": "bb1fb8ddd9c317fd2d63071082f65c0c5ddb749f",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/Keychron/qmk_firmware"
+      },
+      "original": {
+        "ref": "wls_2025q1",
+        "rev": "bb1fb8ddd9c317fd2d63071082f65c0c5ddb749f",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/Keychron/qmk_firmware"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -370,6 +391,7 @@
         "herdr-thumbs": "herdr-thumbs",
         "herdr-x86_64-linux": "herdr-x86_64-linux",
         "home-manager": "home-manager",
+        "keychron-qmk": "keychron-qmk",
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-newer": "nixpkgs-newer",

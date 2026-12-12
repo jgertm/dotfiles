@@ -102,6 +102,11 @@
       url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip";
       flake = false;
     };
+    # Matches the stock K3 Version 2 (QMK) firmware build of 2025-05-08.
+    keychron-qmk = {
+      url = "git+https://github.com/Keychron/qmk_firmware?ref=wls_2025q1&rev=bb1fb8ddd9c317fd2d63071082f65c0c5ddb749f&submodules=1&shallow=1";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -225,9 +230,16 @@
       homeConfigurations = lib.mapAttrs (_: localHome) profiles // { default = localHome profiles.home; };
 
       packages = lib.genAttrs systems (system:
-        let pkgs = pkgsFor system;
+        let
+          pkgs = pkgsFor system;
+          keychron-k3-firmware = pkgs.callPackage ./packages/keychron-k3-firmware.nix {
+            keychronQmk = inputs.keychron-qmk;
+            keymap = ./firmware/keychron-k3;
+          };
         in {
           inherit (pkgs) git;
+          inherit keychron-k3-firmware;
+          flash-keychron-k3 = pkgs.callPackage ./packages/flash-keychron-k3.nix { inherit keychron-k3-firmware; };
           home-manager = home-manager.packages.${system}.home-manager;
         } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           keyd-setup = keydSetup pkgs;

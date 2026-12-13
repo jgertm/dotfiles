@@ -40,15 +40,15 @@
       flake = false;
     };
     codex-aarch64-darwin = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz";
       flake = false;
     };
     codex-aarch64-linux = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz";
       flake = false;
     };
     codex-x86_64-linux = {
-      url = "file+https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      url = "file+https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz";
       flake = false;
     };
     # Release manifest with per-platform checksums for nixpkgs' claude-code.

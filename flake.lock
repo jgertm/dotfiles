@@ -15,37 +15,37 @@
     "codex-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-rd6xeEpgrMUoAX8daTQSFa3W7tN/texAa9yXIUndTLM=",
+        "narHash": "sha256-MMuKfOiwvNSiztxjrQn/S9fYkyRsSenwhCEQKjo409w=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
       }
     },
     "codex-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-XcW+5qwP/UNvSmaROIWep8z8NpfnHxbqkhgiE5ZCfN0=",
+        "narHash": "sha256-MUHHKw6H5nNG3pYrtyTd9W5043rfTnpYjnUU0re66uA=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
       }
     },
     "codex-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-/KGiVA1v3mIPLQAMth4RjF9fx7CqGLR8zPfeprixpNc=",
+        "narHash": "sha256-99+XFI/5uF/xnkrg1j7uGajPZPGR6MGK3EOg+h9PMLw=",
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
       }
     },
     "dfdu": {

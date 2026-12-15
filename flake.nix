@@ -57,21 +57,21 @@
       flake = false;
     };
     grok-aarch64-darwin = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-macos-aarch64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64";
       flake = false;
     };
     grok-aarch64-linux = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-linux-aarch64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64";
       flake = false;
     };
     grok-x86_64-linux = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.15-linux-x86_64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64";
       flake = false;
     };
     # Resolve new releases from
     # https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/cursor.
     grok-build-desktop-aarch64-darwin = {
-      url = "file+https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg";
+      url = "file+https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg";
       flake = false;
     };
     opencode-aarch64-darwin = {

@@ -151,49 +151,49 @@
     "grok-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-xT8PqWLPP5Njz51wXrclKOhItBGrb5cntmDBvXESfYw=",
+        "narHash": "sha256-WJySHwwFc4UuNx5xU/HPte+g3euZS9D1v7p5eEO50pw=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-macos-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-macos-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64"
       }
     },
     "grok-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-cF9FQdRygtMXn9+RBf02Q9SY7qKivhHYs9/RoLiHk/8=",
+        "narHash": "sha256-QuHygdG78stZVfJsJxnmzVN70+Hy7WJEGCkMLZ/YNmQ=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-linux-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-linux-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64"
       }
     },
     "grok-build-desktop-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-CwKixcfvDbQS5qpWDKS7dheflGBNVzHXahNAaFjk3fY=",
+        "narHash": "sha256-mtxlDY3lZ1qSG6Hxjpw5I49i7ZP7FgcR89DmVnOwLCU=",
         "type": "file",
-        "url": "https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+        "url": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg"
       },
       "original": {
         "type": "file",
-        "url": "https://downloads.cursor.com/production/da7d658efea8dca5259143d66fbb2bbf4d289fc2/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+        "url": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg"
       }
     },
     "grok-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-/SuyNokS5dlIjcSnYVcV+AnecoA76bdc9Quw9LRFYyc=",
+        "narHash": "sha256-otuzg7UkRK8Xl+cXKZIvkc4GHITc/91xppAxO01M098=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-linux-x86_64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.15-linux-x86_64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64"
       }
     },
     "herdr-aarch64-darwin": {

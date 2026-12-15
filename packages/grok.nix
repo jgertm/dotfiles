@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "grok";
-  version = "2.0.15";
+  version = "2.0.21";
 
   src = grokBinary;
 

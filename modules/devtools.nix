@@ -36,6 +36,17 @@ let
     ln -s ${pkgs.kubectx}/bin/kubectx "$out/bin/kubectl-ctx"
     ln -s ${pkgs.kubectx}/bin/kubens "$out/bin/kubectl-ns"
   '';
+  # Only the GNU tools scripts rely on, so the rest of macOS's BSD userland
+  # (ls, date, stat, ...) keeps its behavior. The multi-call coreutils binary
+  # rejects names it wasn't built with, so the g-prefixed links come from
+  # coreutils-prefixed.
+  gnuCoreutils = pkgs.runCommand "gnu-coreutils-subset" { } ''
+    mkdir -p "$out/bin"
+    for tool in sha256sum timeout; do
+      ln -s ${pkgs.coreutils}/bin/$tool "$out/bin/$tool"
+      ln -s ${pkgs.coreutils-prefixed}/bin/g$tool "$out/bin/g$tool"
+    done
+  '';
 in
 {
   nixpkgs.config.allowUnfreePackages = [ "1password-cli" ];
@@ -76,6 +87,7 @@ in
     fzf
     gh
     glances
+    gnuCoreutils
     go-containerregistry # crane
     htop
     jq

@@ -3,7 +3,6 @@ let
 in
 {
   ".." = "cd ..";
-  bazel = "bazelisk";
   k = "kubectl";
   gst = "git status";
   watch = "viddy";

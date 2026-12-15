@@ -1,11 +1,24 @@
 { config, lib, pkgs, ... }:
 
+let
+  # A real executable rather than an alias, so tools that spawn `bazel` (the
+  # Aspect CLI) and non-interactive shells find it too.
+  bazel = pkgs.writeShellScriptBin "bazel" ''
+    exec ${pkgs.bazelisk}/bin/bazelisk "$@"
+  '';
+  # The bazelisk package also ships a Go sha256sum helper that would shadow
+  # GNU sha256sum.
+  bazelisk = pkgs.runCommand "bazelisk-bin" { } ''
+    mkdir -p "$out/bin"
+    ln -s ${pkgs.bazelisk}/bin/bazelisk "$out/bin/bazelisk"
+  '';
+in
 {
   home.sessionPath = [
     "${config.home.profileDirectory}/bin"
     "$HOME/.local/bin"
   ];
-  home.packages = [ pkgs.bazelisk pkgs.bazel-watcher ];
+  home.packages = [ bazel bazelisk pkgs.bazel-watcher pkgs.tmux ];
 
   programs = {
     zsh = {

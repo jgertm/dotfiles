@@ -57,21 +57,21 @@
       flake = false;
     };
     grok-aarch64-darwin = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.25-macos-aarch64";
       flake = false;
     };
     grok-aarch64-linux = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.25-linux-aarch64";
       flake = false;
     };
     grok-x86_64-linux = {
-      url = "file+https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64";
+      url = "file+https://x.ai/cli/unified/agent-host-2.0.25-linux-x86_64";
       flake = false;
     };
     # Resolve new releases from
     # https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/cursor.
     grok-build-desktop-aarch64-darwin = {
-      url = "file+https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg";
+      url = "file+https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/darwin/arm64/GrokBuild-darwin-arm64.dmg";
       flake = false;
     };
     opencode-aarch64-darwin = {
@@ -87,19 +87,19 @@
       flake = false;
     };
     t3code-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz";
       flake = false;
     };
     t3code-aarch64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz";
       flake = false;
     };
     t3code-x86_64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz";
       flake = false;
     };
     t3code-desktop-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip";
       flake = false;
     };
     # Matches the stock K3 Version 2 (QMK) firmware build of 2025-05-08.

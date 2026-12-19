@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "grok-build-desktop";
-  version = "3.34.14";
+  version = "3.35.11";
 
   src = grokBuildDmg;
   # File inputs arrive as store paths without the .dmg extension undmg's hook expects.

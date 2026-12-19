@@ -151,49 +151,49 @@
     "grok-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-WJySHwwFc4UuNx5xU/HPte+g3euZS9D1v7p5eEO50pw=",
+        "narHash": "sha256-GR5E7cxEfp0dXoyZVeTFvFHbwBU7E7vKIiz34RaPkk0=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-macos-aarch64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-macos-aarch64"
       }
     },
     "grok-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-QuHygdG78stZVfJsJxnmzVN70+Hy7WJEGCkMLZ/YNmQ=",
+        "narHash": "sha256-z//cS8LogX83dqE1G3XeM9y8HfWfV3s0vQKuqBkJmQE=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-linux-aarch64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-aarch64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-linux-aarch64"
       }
     },
     "grok-build-desktop-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-mtxlDY3lZ1qSG6Hxjpw5I49i7ZP7FgcR89DmVnOwLCU=",
+        "narHash": "sha256-BfJjB+o1e/uPJTVPmnvRrThWcApLmcSDKrBP3bWP/sc=",
         "type": "file",
-        "url": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+        "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/darwin/arm64/GrokBuild-darwin-arm64.dmg"
       },
       "original": {
         "type": "file",
-        "url": "https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/darwin/arm64/GrokBuild-darwin-arm64.dmg"
+        "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/darwin/arm64/GrokBuild-darwin-arm64.dmg"
       }
     },
     "grok-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-otuzg7UkRK8Xl+cXKZIvkc4GHITc/91xppAxO01M098=",
+        "narHash": "sha256-Gam5W41ivf32PpLgQPVnu0WZs79LbWnvjDsAUvh+gNs=",
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-linux-x86_64"
       },
       "original": {
         "type": "file",
-        "url": "https://x.ai/cli/unified/agent-host-2.0.21-linux-x86_64"
+        "url": "https://x.ai/cli/unified/agent-host-2.0.25-linux-x86_64"
       }
     },
     "herdr-aarch64-darwin": {
@@ -409,49 +409,49 @@
     "t3code-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-4F9OO96NXkjB4St7Nggu69z83UJgpf9G+RJtr1mK6/0=",
+        "narHash": "sha256-rARDFy71cnQw1TXA6LAxYG4ADAUW4UX4PYzt2CFLiEo=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz"
       }
     },
     "t3code-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-+KursJ2yq47sJnS1hdROGyYUomvS4xpZnTgRqjLHT3g=",
+        "narHash": "sha256-MN6CAYaB2+vkLoSFyDCtZE4D2uJ55mm8czDMcim59CE=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"
       }
     },
     "t3code-desktop-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-7gwnLzPuyfLa9If+FWXamZdkN4pbqGpEK/8PKj6APVI=",
+        "narHash": "sha256-AO+O3hO/JajXe8Hp4CEKgbF3IqmW/mNmMHFD5XRl3Ns=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip"
       }
     },
     "t3code-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-KwxY945LxEVjSH+5UkAxUeBoQqjLDFF6+OJnDGDD74Y=",
+        "narHash": "sha256-NPhb4OT5GCy+tGYQDrI6NRVAxz0/PEp/qa5NrHZTWv0=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
       }
     },
     "tridactyl": {

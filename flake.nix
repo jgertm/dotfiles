@@ -91,19 +91,19 @@
       flake = false;
     };
     t3code-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-darwin-arm64.tar.gz";
       flake = false;
     };
     t3code-aarch64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-arm64.tar.gz";
       flake = false;
     };
     t3code-x86_64-linux = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-x64.tar.gz";
       flake = false;
     };
     t3code-desktop-aarch64-darwin = {
-      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip";
+      url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.zip";
       flake = false;
     };
     # Matches the stock K3 Version 2 (QMK) firmware build of 2025-05-08.

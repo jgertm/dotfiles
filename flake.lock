@@ -422,49 +422,49 @@
     "t3code-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-rARDFy71cnQw1TXA6LAxYG4ADAUW4UX4PYzt2CFLiEo=",
+        "narHash": "sha256-jEpglgKe9OYWMuodWYjPXN2CodIPmP3Pu/xj5zzCAac=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-darwin-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-darwin-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-darwin-arm64.tar.gz"
       }
     },
     "t3code-aarch64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-MN6CAYaB2+vkLoSFyDCtZE4D2uJ55mm8czDMcim59CE=",
+        "narHash": "sha256-hGtAi59dx6qCxsdA8/9f5xoRhplaxv/vg5W4fLnFVC4=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-arm64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-arm64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-arm64.tar.gz"
       }
     },
     "t3code-desktop-aarch64-darwin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-AO+O3hO/JajXe8Hp4CEKgbF3IqmW/mNmMHFD5XRl3Ns=",
+        "narHash": "sha256-RVQv6h5+ypnKIxSa6ucttJzT+GxojL2ehYVI9OCS6kg=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-arm64.zip"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.zip"
       }
     },
     "t3code-x86_64-linux": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-NPhb4OT5GCy+tGYQDrI6NRVAxz0/PEp/qa5NrHZTWv0=",
+        "narHash": "sha256-Vz/GIcbXJaqX+97kxO5HM9Em7HjY3YmY+d38GFFDkzc=",
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-x64.tar.gz"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-x64.tar.gz"
       }
     },
     "tridactyl": {

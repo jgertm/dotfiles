@@ -1,4 +1,4 @@
-{ lib, pkgs, tridactyl, ublock-origin, ... }:
+{ lib, pkgs, tridactyl, ublock-origin, multi-account-containers, ... }:
 
 {
   programs.firefox = {
@@ -60,6 +60,7 @@
     }) {
       "tridactyl.vim@cmcaine.co.uk" = pkgs.runCommand "tridactyl.xpi" { } "cp ${tridactyl} $out";
       "uBlock0@raymondhill.net" = pkgs.runCommand "ublock-origin.xpi" { } "cp ${ublock-origin} $out";
+      "@testpilot-containers" = pkgs.runCommand "multi-account-containers.xpi" { } "cp ${multi-account-containers} $out";
     };
   };
 

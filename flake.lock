@@ -290,6 +290,18 @@
         "url": "https://github.com/Keychron/qmk_firmware"
       }
     },
+    "multi-account-containers": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-5QJgOqeqdarV3DO8CaW/7OyeDxOeL0bJQV4rcREtcnc=",
+        "type": "file",
+        "url": "https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -392,6 +404,7 @@
         "herdr-x86_64-linux": "herdr-x86_64-linux",
         "home-manager": "home-manager",
         "keychron-qmk": "keychron-qmk",
+        "multi-account-containers": "multi-account-containers",
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-newer": "nixpkgs-newer",

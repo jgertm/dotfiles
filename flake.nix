@@ -27,6 +27,10 @@
       url = "file+https://addons.mozilla.org/firefox/downloads/file/5225273/ublock_origin-1.76.0.xpi";
       flake = false;
     };
+    multi-account-containers = {
+      url = "file+https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi";
+      flake = false;
+    };
     herdr-aarch64-darwin = {
       url = "file+https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64";
       flake = false;
@@ -198,7 +202,7 @@
             } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
               t3DesktopArchive = inputs."t3code-desktop-${system}".outPath;
             });
-            inherit (inputs) herdr-thumbs tridactyl ublock-origin;
+            inherit (inputs) herdr-thumbs tridactyl ublock-origin multi-account-containers;
           };
           modules = [
             ./home.nix

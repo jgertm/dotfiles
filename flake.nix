@@ -57,7 +57,7 @@
     };
     # Release manifest with per-platform checksums for nixpkgs' claude-code.
     claude-code-manifest = {
-      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json";
+      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.354/manifest.zst.json";
       flake = false;
     };
     grok-aarch64-darwin = {

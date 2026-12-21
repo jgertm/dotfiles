@@ -3,13 +3,13 @@
     "claude-code-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Edc4MBsy8/DKVAU2jenApXkd9RZLXA4IlPjhdn+OOPo=",
+        "narHash": "sha256-PQHJJGinkrXNQZvTyc7ZILjgpR2GsmFt9N73+XX8l1s=",
         "type": "file",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.354/manifest.zst.json"
       },
       "original": {
         "type": "file",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.337/manifest.zst.json"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.354/manifest.zst.json"
       }
     },
     "codex-aarch64-darwin": {

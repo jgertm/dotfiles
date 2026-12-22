@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ bazel-zsh-completion, config, lib, pkgs, ... }:
 
 let
   # A real executable rather than an alias, so tools that spawn `bazel` (the
@@ -12,13 +12,43 @@ let
     mkdir -p "$out/bin"
     ln -s ${pkgs.bazelisk}/bin/bazelisk "$out/bin/bazelisk"
   '';
+  # Upstream looks up //packages below the current directory, not the workspace
+  # root, matches their names case-sensitively, stops completing flags after a
+  # target, and knows nothing about the arguments of what `bazel run` starts.
+  bazelCompletion = pkgs.runCommand "bazel-zsh-completion" { } ''
+    install -Dm644 ${bazel-zsh-completion} "$out/share/zsh/site-functions/_bazel"
+    install -m644 ${../config/zsh/_bazel_run_args} "$out/share/zsh/site-functions/_bazel_run_args"
+    substituteInPlace "$out/share/zsh/site-functions/_bazel" \
+      --replace-fail '#compdef bazel' '#compdef bazel bazelisk' \
+      --replace-fail 'workspace=$PWD' 'workspace=$PWD
+      if [[ "''${(e)PREFIX}" == //* ]]; then
+        local -a roots=((../)#(MODULE.bazel|REPO.bazel|WORKSPACE|WORKSPACE.bazel)(N:a:h))
+        # Ancestors are prefixes of each other, so the innermost sorts last.
+        workspace=''${''${(O)roots}[1]:-$PWD}
+      fi' \
+      --replace-fail '*::''${cmd_type}:' '*:''${cmd_type}:' \
+      --replace-fail '    _bazel_get_options $cmd
+' '    [[ $cmd == run ]] && _bazel_run_args && return
+    _bazel_get_options $cmd
+' \
+      --replace-fail 'paths=(''${^package_roots}/''${pfx}*(/))' \
+        'paths=(''${^package_roots}/''${(M)pfx##*/}(#i)''${pfx##*/}*(/))'
+    # Loading the file only defines _bazel, which wastes a shell's first Tab.
+    echo '_bazel "$@"' >> "$out/share/zsh/site-functions/_bazel"
+  '';
 in
 {
   home.sessionPath = [
     "${config.home.profileDirectory}/bin"
     "$HOME/.local/bin"
   ];
-  home.packages = [ bazel bazelisk pkgs.bazel-watcher pkgs.tmux ];
+  home.packages = [ bazel bazelisk bazelCompletion pkgs.bazel-watcher pkgs.tmux ];
+
+  # New shells trust the completion dump for a day; drop it so that they notice
+  # added and removed completions.
+  home.activation.resetZshCompletionDump = lib.hm.dag.entryAfter [ "installPackages" ] ''
+    run rm -f -- "''${XDG_CACHE_HOME:-$HOME/.cache}"/zsh/zcompdump-*
+  '';
 
   programs = {
     zsh = {
@@ -66,6 +96,11 @@ in
             compinit -i -D
           fi
         }
+
+        zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+        # Bazel's flags and commands are slow to list, so keep them between shells.
+        zstyle ':completion:*:*:bazel*:*' use-cache on
+        zstyle ':completion:*:*:bazel*:*' cache-path "''${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
       '';
     };
 

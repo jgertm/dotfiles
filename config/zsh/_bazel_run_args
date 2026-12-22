@@ -1,0 +1,211 @@
+#autoload
+
+# Completes the arguments of the tool in `bazel run <target> [--] <arguments>`.
+# _bazel calls this with words=(run ...) and falls back to its own completion
+# when this returns nonzero.
+#
+# The tool itself lists its arguments, so it has to be built already. It is
+# always passed --help, and only runs if its sources appear to handle that:
+# pressing Tab must never start a tool for real.
+
+# Prints the kind and label of target $1, what it aliases, and its sources.
+_bazel_run_query() {
+  _bazel_b query --output=label_kind \
+    "let t = $1 in kind(rule, \$t) + labels(actual, \$t) + labels(srcs, \$t)"
+}
+
+# Sets reply to the executable of target $1 followed by its sources.
+_bazel_run_resolve() {
+  local line file
+  local -a lines aliased
+  lines=(${(f)"$(_bazel_run_query $1)"})
+  if (( ${lines[(I)alias rule *]} )); then
+    aliased=(${lines:#alias rule *})
+    (( $#aliased )) || return 1
+    lines=(${(f)"$(_bazel_run_query ${aliased[1]##* })"})
+  fi
+
+  reply=()
+  for line in ${(M)lines:#* rule //*} ${(M)lines:#* file //*}; do
+    file=${${${line##* }#//}/://}
+    file=${file#/}
+    case $line in
+      # rules_go puts the executable in a directory of its own.
+      *' rule '*) reply=($root/bazel-bin/$file $root/bazel-bin/${file}_/${file:t}) ;;
+      'source file '*) reply+=($root/$file) ;;
+      'generated file '*) reply+=($root/bazel-bin/$file) ;;
+    esac
+  done
+  (( $#reply ))
+}
+
+# Runs the tool with only --help after the arguments given.
+_bazel_run_help() {
+  BUILD_WORKSPACE_DIRECTORY=$root BUILD_WORKING_DIRECTORY=$PWD \
+    COLUMNS=200 NO_COLOR=1 "$tool" "$@" --help </dev/null 2>/dev/null
+}
+
+# Asks a Click program to complete $1, given the earlier arguments in $args.
+_bazel_run_click() {
+  local type value line source
+  local -a vars lines
+  # Click names the variable after the program: the main source or the target.
+  for source in ${sources:t} ${tool:t}; do
+    vars+=(_${(U)source//[^A-Za-z0-9]/_}_COMPLETE=zsh_complete)
+  done
+  lines=("${(@f)$(
+    export $vars COMP_WORDS="tool ${(j: :)args} $1" COMP_CWORD=$(( $#args + 1 ))
+    _bazel_run_help
+  )}")
+  while (( $#lines )); do
+    type=$lines[1]
+    if [[ $type != (plain|file|dir) ]] || (( $#lines < 3 )); then
+      shift lines
+      continue
+    fi
+    value=${lines[2]//\\:/:} line=$lines[3]
+    shift 3 lines
+    case $type in
+      plain)
+        [[ $line == _ ]] && line=
+        candidates+=("${value//:/\\:}${line:+:$line}")
+        ;;
+      file) files=(_files) ;;
+      dir) files=(_files -/) ;;
+    esac
+  done
+}
+
+# Prints "option<Tab>name<Tab>description" and "command<Tab>..." lines for the
+# --help output on stdin. Knows argparse, clap, Cobra, Go flags and tools.cli.
+_bazel_run_parse_help() {
+  awk '
+    function flush() {
+      for (i = 1; i <= n; i++) print kind "\t" names[i] "\t" desc
+      n = 0; desc = ""
+    }
+    /^[^ \t]/ { flush(); commands = tolower($0) ~ /commands:?$/; next }
+    /^[ \t]*$/ { flush(); next }
+    /^[ \t]+\{[^}]*\}/ {
+      flush(); commands = 1; next
+    }
+    /^[ \t]+-/ {
+      flush(); kind = "option"
+      line = $0; sub(/^[ \t]+/, "", line)
+      if (match(line, /  +|\t/)) {
+        desc = substr(line, RSTART + RLENGTH); line = substr(line, 1, RSTART - 1)
+        # tools.cli aligns the long option after the short one.
+        while (desc ~ /^-/) {
+          if (match(desc, /  +/)) {
+            line = line " " substr(desc, 1, RSTART - 1); desc = substr(desc, RSTART + RLENGTH)
+          } else { line = line " " desc; desc = "" }
+        }
+      }
+      count = split(line, parts, /[ ,|\t]+/)
+      for (i = 1; i <= count; i++) {
+        sub(/[=<\[].*/, "", parts[i])
+        if (parts[i] ~ /^--?[A-Za-z0-9?]/) names[++n] = parts[i]
+      }
+      next
+    }
+    n && desc == "" { desc = $0; sub(/^[ \t]+/, "", desc); next }
+    commands && /^ +[A-Za-z0-9]/ {
+      flush(); kind = "command"; names[++n] = $1; sub(/,$/, "", names[n])
+      desc = $0; if (!sub(/^ +[^ ]+(, [^ ]+)*  +/, "", desc)) desc = ""
+    }
+    END { flush() }
+  '
+}
+
+# Completes from --help, following the subcommands in $args.
+_bazel_run_parsed() {
+  local arg kind name desc
+  local -a lines parents
+  lines=(${(f)"$(_bazel_run_help | _bazel_run_parse_help)"})
+  for arg in $args; do
+    if [[ -n ${(M)lines:#command$'\t'${(b)arg}(|$'\t'*)} ]]; then
+      parents+=($arg)
+      lines=(${(f)"$(_bazel_run_help $parents | _bazel_run_parse_help)"})
+    fi
+  done
+  for arg in $lines; do
+    IFS=$'\t' read -r kind name desc <<<$arg
+    candidates+=("${name//:/\\:}${desc:+:$desc}")
+  done
+}
+
+_bazel_run_args() {
+  local root target tool word previous separator
+  local -a args sources candidates files reply roots prefix
+
+  for word in ${words[2,CURRENT-1]}; do
+    if [[ -z $target ]]; then
+      # A bare word after a flag may be the flag's value, as in `-c opt`.
+      if [[ $word == (//|@|:)* || $word != -* && $previous != -^*=* ]]; then
+        target=$word
+      fi
+      previous=$word
+    elif [[ -z $separator && $word == -- ]]; then
+      separator=1
+    elif [[ -n $separator || $word != -* ]]; then
+      args+=("$word")
+    fi
+  done
+  [[ -n $target ]] || return 1
+  # Until the --, options are Bazel's.
+  [[ -z $separator && $PREFIX == -* ]] && return 1
+
+  roots=((../)#(MODULE.bazel|REPO.bazel|WORKSPACE|WORKSPACE.bazel)(N:a:h))
+  root=${${(O)roots}[1]}
+  [[ -n $root ]] || return 1
+
+  # Remember what targets resolve to: the query fails while Bazel is busy.
+  typeset -gA _bazel_run_resolved
+  local key="$PWD $target"
+  if [[ -z $_bazel_run_resolved[$key] ]]; then
+    _bazel_run_resolve $target || { _files; return }
+    _bazel_run_resolved[$key]=${(pj:\0:)reply}
+  fi
+  reply=("${(@ps:\0:)_bazel_run_resolved[$key]}")
+  tool=$reply[1]
+  [[ -f $tool && -x $tool ]] || tool=$reply[2]
+  sources=($^reply[3,-1](N.))
+
+  local parsers='argparse|typer|clap|cobra|flag\.Parse|tools\.cli|babashka\.cli|--help'
+  local click='^[[:space:]]*(import|from)[[:space:]]+click'
+  if (( ! $#sources )) || ! grep -qE -e "$click|$parsers" -- $sources; then
+    _files
+    return
+  elif [[ ! -x $tool ]]; then
+    _message -r "build $target to complete its arguments"
+    return 0
+  fi
+
+  if grep -qE -e $click -- $sources; then
+    _bazel_run_click "$PREFIX"
+    # Click matches case-sensitively; have zsh match all there is instead.
+    if [[ -n $PREFIX ]] && (( ! $#files && ! $#candidates )); then
+      _bazel_run_click "${(M)PREFIX#-}"
+    fi
+    # Click only lists options for a dash; show them for an empty word too,
+    # unless it is the value of an option.
+    if [[ -z $PREFIX ]] && (( ! $#files )) && [[ $args[-1] != -* || $#candidates -eq 0 ]]; then
+      _bazel_run_click -
+    fi
+  else
+    _bazel_run_parsed
+  fi
+
+  # Bazel would take the tool's options for its own without a --.
+  [[ -n $separator ]] || prefix=(-P '-- ')
+  local ret=1
+  (( $#candidates )) && _describe -t arguments "$target argument" candidates $prefix && ret=0
+  if (( $#files )); then
+    $files && ret=0
+  elif (( ret )) && [[ $PREFIX != -* ]]; then
+    _files && ret=0
+  fi
+  return ret
+}
+
+_bazel_run_args "$@"

@@ -31,6 +31,10 @@
       url = "file+https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi";
       flake = false;
     };
+    bazel-zsh-completion = {
+      url = "file+https://raw.githubusercontent.com/bazelbuild/bazel/9.4.0/scripts/zsh_completion/_bazel";
+      flake = false;
+    };
     herdr-aarch64-darwin = {
       url = "file+https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64";
       flake = false;
@@ -202,7 +206,7 @@
             } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
               t3DesktopArchive = inputs."t3code-desktop-${system}".outPath;
             });
-            inherit (inputs) herdr-thumbs tridactyl ublock-origin multi-account-containers;
+            inherit (inputs) bazel-zsh-completion herdr-thumbs tridactyl ublock-origin multi-account-containers;
           };
           modules = [
             ./home.nix

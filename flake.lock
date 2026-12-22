@@ -1,5 +1,17 @@
 {
   "nodes": {
+    "bazel-zsh-completion": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-Q1iTPuUB+COQ+KsA7wdY0MbNlDby8T2qpoDZukPL/7I=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/bazelbuild/bazel/9.4.0/scripts/zsh_completion/_bazel"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/bazelbuild/bazel/9.4.0/scripts/zsh_completion/_bazel"
+      }
+    },
     "claude-code-manifest": {
       "flake": false,
       "locked": {
@@ -388,6 +400,7 @@
     },
     "root": {
       "inputs": {
+        "bazel-zsh-completion": "bazel-zsh-completion",
         "claude-code-manifest": "claude-code-manifest",
         "codex-aarch64-darwin": "codex-aarch64-darwin",
         "codex-aarch64-linux": "codex-aarch64-linux",

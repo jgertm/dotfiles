@@ -110,6 +110,12 @@ in
       nix-direnv.enable = true;
     };
 
+    # z jumps to the most used directory that matches; zi picks one with fzf.
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     starship = {
       enable = true;
       enableZshIntegration = true;

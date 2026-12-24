@@ -3,6 +3,7 @@
 {
   imports = [
     ../modules/agents.nix
+    ../modules/maki.nix
     ../modules/opencode.nix
   ];
 

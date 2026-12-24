@@ -177,6 +177,7 @@ in
     }
   ) playwrightServers // {
     "${memoryPath}".source = ../config/agent-memory;
+    "maki/AGENTS.md".source = agentInstructions;
   };
 
   home.activation.registerPlaywright = lib.hm.dag.entryAfter [ "linkGeneration" "configureCodex" ] (

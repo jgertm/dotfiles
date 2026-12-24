@@ -94,6 +94,18 @@
       url = "file+https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-linux-x64.tar.gz";
       flake = false;
     };
+    maki-aarch64-darwin = {
+      url = "file+https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-apple-darwin.tar.gz";
+      flake = false;
+    };
+    maki-aarch64-linux = {
+      url = "file+https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-unknown-linux-musl.tar.gz";
+      flake = false;
+    };
+    maki-x86_64-linux = {
+      url = "file+https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-x86_64-unknown-linux-musl.tar.gz";
+      flake = false;
+    };
     t3code-aarch64-darwin = {
       url = "file+https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-darwin-arm64.tar.gz";
       flake = false;
@@ -200,6 +212,9 @@
                 null;
             opencode = pkgs.callPackage ./packages/opencode.nix {
               opencodeArchive = inputs."opencode-${system}".outPath;
+            };
+            maki = pkgs.callPackage ./packages/maki.nix {
+              makiArchive = inputs."maki-${system}".outPath;
             };
             t3code = pkgs.callPackage ./packages/t3code.nix ({
               t3Archive = inputs."t3code-${system}".outPath;

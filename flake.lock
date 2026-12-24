@@ -302,6 +302,42 @@
         "url": "https://github.com/Keychron/qmk_firmware"
       }
     },
+    "maki-aarch64-darwin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-T7i0vFJJh6+r8yNuHWLgxlwy4TFYxQRPud2ckd1fajE=",
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-apple-darwin.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-apple-darwin.tar.gz"
+      }
+    },
+    "maki-aarch64-linux": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-O8xrQTmLGzie7X8rAhoAhkCmZ5NLs0FTVvuOzrcRpi4=",
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-unknown-linux-musl.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-aarch64-unknown-linux-musl.tar.gz"
+      }
+    },
+    "maki-x86_64-linux": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-8PpA5WukPp8fW9p+mTNAx8tSWiWUT5RcjI72VP6ZmBQ=",
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-x86_64-unknown-linux-musl.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/tontinton/maki/releases/download/v0.8.2/maki-v0.8.2-x86_64-unknown-linux-musl.tar.gz"
+      }
+    },
     "multi-account-containers": {
       "flake": false,
       "locked": {
@@ -417,6 +453,9 @@
         "herdr-x86_64-linux": "herdr-x86_64-linux",
         "home-manager": "home-manager",
         "keychron-qmk": "keychron-qmk",
+        "maki-aarch64-darwin": "maki-aarch64-darwin",
+        "maki-aarch64-linux": "maki-aarch64-linux",
+        "maki-x86_64-linux": "maki-x86_64-linux",
         "multi-account-containers": "multi-account-containers",
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
